@@ -23,6 +23,10 @@ def main() -> None:
         os.makedirs(parent, exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read it back: the file the scorer reads must be byte-for-byte the line.
+    with open(out, "r", encoding="utf-8") as f:
+        assert f.read() == LINE, "written entry does not match the line"
+    print(LINE)
 
 
 if __name__ == "__main__":
